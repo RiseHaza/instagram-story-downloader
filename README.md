@@ -1,128 +1,121 @@
-[Instagram Story Downloader](https://apify.com/scrapearchitect/instagram-story-downloader?fpr=data)
+[Instagram Story Downloader](https://apify.com/datavoyantlab/instagram-story-downloader?fpr=data)
 
----
+# Download Instagram Stories Instantly – No Login Required
 
-# 📸 Instagram Stories Downloader 🌍✨ – Lightning-Fast Story Scraper 🎬
+[![Instagram Stories Downloader Scraper](https://apify.com/actor-badge?actor=datavoyantlab/instagram-story-downloader)](https://apify.com/datavoyantlab/instagram-story-downloader)
 
-## 🚀 Instant High-Quality Stories with the Best Instagram Stories Downloader
+**Instagram Stories Scraper & Downloader** is a fast, secure tool for extracting public Instagram story content. It fetches active stories (images and videos) from any **public** Instagram account – no login, no cookies, no hassle. The scraper returns direct media URLs, timestamps, thumbnails, and metadata in a structured format for easy analysis. Results can be exported to CSV, JSON, Excel, HTML, or XML, and integrated into your workflows via API, Zapier, Slack, Google Sheets, and more.
 
-- **Temporary no more:** Securely backup and archive Instagram stories instantly in the highest quality possible.
-- **The all-in-one, enterprise-grade solution:** Download anything from any public profile using this powerful Instagram Stories Downloader directly as MP4 video or JPG images.
-- **Rich detailed delivery:** Extract deeply rich metadata along with blazing speed processing.
-- **Preserve everything:** Whether you're archiving influencer campaigns or preserving personal memories, this Instagram Stories Downloader ensures that 24-hour content doesn't disappear forever.
+## Why Choose This Instagram Story Scraper?
 
-> **🎯 Perfect for:** Content creators, marketers, social media managers, data scientists, archivists, and anyone who needs a reliable Instagram Stories Downloader without the hassle of missing expired content.
+- **No login required** – Collects only publicly accessible stories, so your Instagram account stays safe.
+- **Bulk download** – Supports multiple usernames in one run
+- **Instant results** – Delivers story data in seconds, providing direct links to images/videos and post timestamps.
+- **Flexible export** – Download outputs in CSV, JSON, Excel, HTML, or XML formats for analysis.
+- **API-ready & Integrations** – Easily integrate with Zapier, Slack, Google Sheets, Google Drive, Airbyte, GitHub, and custom webhooks to automate workflows.
 
----
+## How to Scrape Instagram Stories
 
-## ✨ Why This is the Ultimate Instagram Stories Downloader
+1. Enter one or more **public** Instagram usernames or profile URLs (e.g. `instagram`, `natgeo`).
+2. Click **Run** to start the scraper. It will navigate to each profile and fetch all active stories (photos/videos). Only stories from public accounts will be retrieved.
+3. Monitor the actor’s execution in real time on Apify.
+4. When the run finishes, click **Download** to get your data (CSV, JSON, Excel, HTML, or XML), or fetch the results via the Apify API.
 
-What makes our Instagram Stories Downloader better than the competition? While most basic scrapers just grab low-resolution files and break frequently, our architecture is built for resilience, speed, and massive data extraction.
+## Output Format
 
-### 🔥 Unmatched Competitive Advantages
+Each Instagram story is returned as a separate item in the dataset. The output JSON includes the following fields:
 
-- **🌐 Dual API Fallback Strategy:** If one scraping method fails, our Instagram Stories Downloader seamlessly switches to a secondary API, guaranteeing successful scrapes where other bots get instantly blocked.
-- **🕵️ Built-in Residential Proxies:** We don't use cheap datacenter IPs. The Instagram Stories Downloader exclusively utilizes high-trust residential proxies to remain totally undetected.
-- **⚡ Concurrency at Scale:** Built to process dozens of profiles concurrently. This Instagram Stories Downloader doesn't make you wait in line.
-- **📊 Deep Media Analysis Integration:** No other tool gives you the exact byte-level encoding data that this Instagram Stories Downloader provides. We run actual structural media telemetry against every downloaded media file.
+- `username`: Instagram handle of the story’s owner
+- `storyID`: Unique identifier for this story
+- `mediaType`: `"image"` or `"video"`
+- `link`: Direct URL to the story media (image or video)
+- `timestamp`: Unix time (in seconds) when the story was posted
+- `thumbnail`: URL of the story’s preview image
+- `mentions`: List of Instagram usernames mentioned in the story (if any)
 
-### 🌟 Core Features
-
-| Feature | Benefit |
-| --- | --- |
-| **🎬 Rich Media Extraction** | Use the Instagram Stories Downloader to grab seamless MP4 videos and untouched high-res JPG images directly from active stories. |
-| **📦 Intelligent Input Handling** | This Instagram Stories Downloader natively accepts both full URLs `https://www.instagram.com/stories/username/` and simple `usernames` like `@natgeo`. |
-| **🔐 Secure Apify Storage** | Your scraped media is securely stored in Apify's Key-Value Store for robust, long-term downloading. |
-
----
-
-## 🔬 Media Quality & Technical Details
-
-The Instagram Stories Downloader provides an unparalleled level of media detail on every downloaded file.
-
-### 🟢 Rich Media Data (Always Included)
-
-Our Instagram Stories Downloader delivers full technical metadata with every download:
-
-- **Dimensions:** Exact width and height (e.g., 1080x1920)
-- **Filesize & Duration:** Precise byte sizes and microsecond durations.
-- **Framerate (FPS):** Know exactly how smooth a video is (e.g., 30 fps vs 60 fps).
-- **Core Codecs:** Identify `h264`, `aac`, or `mjpeg` formatting instantly.
-
-Nothing escapes the Instagram Stories Downloader. If you are doing advanced video analysis, training AI models, or building a high-fidelity archive, this data is invaluable.
-
----
-
-## ⚙️ Input Configuration: Simple & Powerful
-
-Getting started is easy. Configure your download job using the simple JSON input for this Instagram Stories Downloader.
+For example, the scraper’s output might look like:
 
 ```
-{
-  "story_urls": [
-    { "url": "https://www.instagram.com/stories/kingjames/" }
-  ],
-  "usernames": [
-    "nasa",
-    "natgeo"
-  ]
-}
+[
+  {
+    "username": "natgeo",
+    "storyID": "9471431110767679276",
+    "mediaType": "video",
+    "link": "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m08/example_video2.mp4",
+    "timestamp": 1728039654,
+    "thumbnail": "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m07/thumb_example_image1.jpg",
+    "mentions": []
+  },
+  {
+    "username": "bbcnews",
+    "storyID": "9441431110767879271",
+    "mediaType": "image",
+    "link": "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m08/example_image.jpg",
+    "timestamp": 1728035941,
+    "thumbnail": "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m07/thumb_example_image2.jpg",
+    "mentions": []
+  }
+]
 ```
 
-### 📋 Input Fields Explained
-
-| Field | Type | Description | Default | Emoji |
-| --- | --- | --- | --- | --- |
-| **`story_urls`** | Array | **A list of Instagram URLs to process.** | *Optional* | 📸 |
-| **`usernames`** | Array | **A list of Instagram usernames to process.** The Instagram Stories Downloader dynamically builds the URL. | *Optional* | 👤 |
+**Need more story details?** Try our [Advanced Instagram Stories Scraper](https://apify.com/datavoyantlab/advanced-instagram-stories-scraper) for richer metadata (captions, hashtags, mentions, profile info) in one output.
 
 ---
 
-## 📤 Output: Rich, Structured Data with Download Links
+## Frequently Asked Questions
 
-The Instagram Stories Downloader provides meticulously structured arrays yielding pure data directly. Instead of a messy JSON tree, it neatly organizes every element you need to catalog profiles at a glance.
+**Can I download private stories?**
 
-### 🔐 Detailed Output Dictionary & Glossary
+No. This tool only scrapes stories from **public** Instagram accounts.
 
-Every run of the Instagram Stories Downloader returns a clean, structured object containing:
+**Is login or cookies required?**
 
-- **`url`**: The Instagram profile targeted (e.g., `https://www.instagram.com/stories/kingjames/`).
-- **`success`**: A boolean (`true`/`false`) confirming if the scrape hit active stories.
-- **Media Counters**:
+No. The scraper uses publicly accessible endpoints, so no Instagram credentials or cookies are needed. This means your personal Instagram account is never at risk.
 
-- **`total_count`**: Total number of stories active right now.
-- **`image_count`**: Exact number of photos in the story ring.
-- **`video_count`**: Exact number of videos in the story ring.
-- **`media_items`**: The core array of direct, ready-to-use download links securely hosted on the Apify Key-Value Store. Every item specifies its `Story No` and media `type` (`image` or `video`).
+**How fast is the scraper?**
 
----
+Very fast. For up to 10 profiles, results are typically ready in seconds. It runs headlessly and fetches story links directly, so you get instant media URLs.
 
-## 🎯 Real-World Use Cases for the Instagram Stories Downloader
+**How do I export results?**
 
-- **👨‍💻 Content Creators & Marketers:** Download reference stories, competitors' content, or backup your own campaigns using the Instagram Stories Downloader.
-- **📊 Market Analysts:** Extract rich technical metadata through the Instagram Stories Downloader for robust structural media analysis.
-- **🌍 Archivists:** Save transient 24-hr stories permanently into your local ecosystem right from the Instagram Stories Downloader pipeline.
+Choose an output format (CSV, JSON, Excel, HTML, or XML) when you run the actor. Then download the file, or use the Apify API to fetch results programmatically.
 
----
+**Can I automate the downloads?**
 
-## 🔒 Privacy & Reliability
+Yes! Trigger this actor from other tools via Zapier, Make.com, webhooks, or the Apify API. For example, you can schedule daily story scraping and push data to Google Sheets or your database.
 
-- **No Login Required:** This Instagram Stories Downloader operates completely publicly without needing your auth credentials.
-- **Always Running on Residential Proxies:** Built into the core of the Instagram Stories Downloader to ensure absolute maximum success rates.
-- **Smart Fallbacks:** The Instagram Stories Downloader actively bounces between scraping infrastructures automatically if one experiences a block.
+## Use Cases
 
----
+- **Enhance market research** – Scrape stories to understand customer preferences, seasonal trends, or emerging topics.
+- **Optimize marketing & PR strategies** – Analyze story content to see what resonates with audiences. Monitor campaign stories and gauge real-time response.
+- **Support sentiment analysis** – Use collected story text or comments to gauge public opinion and sentiment on products, news, or events.
+- **Gain audience engagement insights** – Track how followers interact and what content drives engagement.
+- **Train AI models with large datasets** – Build datasets of image/video content and metadata from stories. Useful for machine learning in computer vision or social media analysis.
+- **Monitor trends and content strategy** – Follow trending hashtags, locations, or topics through stories to inform content planning and competitive analysis.
 
-## 📧 Need Customization?
+### Rate Limiting Policy
 
-Want **deep integration**, **larger scale operations**, or **custom webhooks** for your Instagram Stories Downloader?
+To prevent abuse, each user is limited to **4 runs per minute**. Exceeding this limit will temporarily block new runs until the minute resets.
 
-✉️ Email **[scrapearchitect@gmail.com](mailto:scrapearchitect@gmail.com)** for tailored solutions regarding this Instagram Stories Downloader!
+### Legal and Ethical Considerations
 
----
+This scraper only accesses content that is **publicly shared on Instagram**. Scraping public data in this way is generally legal, but you must still comply with privacy regulations. Scraped results may contain personal information. Do **not** attempt to scrape private or restricted data, and respect laws like GDPR. Consult legal guidance if unsure.
 
-## 🚀 Try It Now!
+## Integrations
 
-Launch the **Instagram Stories Downloader** and grab complete active stories in absolute seconds!
+- **Zapier:** Trigger scraping from workflows, send results to Sheets, Slack, etc.
+- **Make.com (Integromat):** Schedule runs or integrate with other apps.
+- **Webhooks:** Use [Apify webhooks](https://docs.apify.com/integrations/webhooks) to get notified when a run finishes.
+- **Others:** Link with Airbyte, GitHub Actions, Google Drive, and more.
 
----
+## Using the Apify API
+
+Run this scraper programmatically via the [Apify API](https://docs.apify.com/api/v2) or client libraries (JavaScript, Python). See the Apify API reference for authentication, scheduling, and retrieving results.
+
+## Feedback and Support
+
+We welcome your feedback and bug reports! Visit the [Issues tab](https://apify.com/datavoyantlab/instagram-story-downloader/issues/open) on the Apify console to submit issues or suggestions.
+
+## Also Known As
+
+Instagram Story Downloader, IG Story Scraper, Instagram Stories Archiver, Instagram Story Video Downloader, Instagram Story Image Downloader, Save Public Instagram Stories, Bulk Instagram Story Downloader, Scrape IG Stories.
